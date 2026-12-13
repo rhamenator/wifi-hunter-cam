@@ -1,5 +1,11 @@
 # wifi-hunter-cam
 
+> **Status: Work in Progress (Early Development)**  
+> This repository is an active work-in-progress prototype and public backup.
+> - **Implemented & tested in software:** Native C11 spectrum/inter-band classifier (`300 MHz–7.125 GHz`), CSI subcarrier DSP, rogue-signal detector, `hackrf_sweep`/TinySA/monitor CSV parsers, ESP32 UDP wire codec, optical-RF camera projection/deconvolution/PNG compositor, and a physics-based multi-band room simulator (verified via CTest on Linux GCC/Clang and Windows MSVC).
+> - **Pending physical hardware verification:** On-board `ESP32-S3 (N16R8)` ESP-IDF flashing, live directional LPDA/patch antenna sweeps, live HackRF/TinySA/monitor-mode captures, and live webcam + pan-tilt/IMU hardware control.
+> - **Review state:** Solo-maintained development baseline; independent human release-readiness review is pending per [`docs/RELEASE-READINESS-REVIEW.md`](docs/RELEASE-READINESS-REVIEW.md).
+
 Portable **C11** RF sensing, rogue-signal hunting, and optical-RF **"Wi-Fi Camera"** engine + **ESP32-S3 (N16R8)** ESP-IDF CSI firmware.
 
 Built from The Action Lab's *"Seeing Through Walls Using Nothing but Wi-Fi"* architecture (`RuView` CSI + `RavenScope`), extended into a practical, **100% passive receive-only** system for locating both **Wi-Fi (2.4 / 5 / 6 GHz)** and **non-Wi-Fi inter-band rogue transmitters (300 MHz – 6 GHz)**.
