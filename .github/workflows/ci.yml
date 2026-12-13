@@ -1,0 +1,59 @@
+name: C11 Build & Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-linux:
+    name: linux (${{ matrix.compiler }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - name: Check out controlled baseline
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Configure and build
+        env:
+          CC: ${{ matrix.compiler }}
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j
+      - name: Run CTest unit suite
+        run: ctest --test-dir build --output-on-failure
+      - name: Smoke-test CLI demo-scan
+        run: |
+          mkdir -p demo_out
+          ./build/wifi-hunter bands
+          ./build/wifi-hunter demo-scan demo_out
+          test -s demo_out/01_all_rf_300_6000mhz.png
+          test -s demo_out/02_rogue_wifi_2g4_5g.png
+          test -s demo_out/03_interband_non_wifi.png
+          test -s demo_out/04_target_mac_deconvolved.png
+
+  build-windows:
+    name: windows (msvc)
+    runs-on: windows-latest
+    steps:
+      - name: Check out controlled baseline
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Configure and build
+        run: |
+          cmake -S . -B build
+          cmake --build build --config Release
+      - name: Run CTest unit suite
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Smoke-test CLI demo-scan
+        run: |
+          New-Item -ItemType Directory -Force -Path demo_out | Out-Null
+          .\build\Release\wifi-hunter.exe bands
+          .\build\Release\wifi-hunter.exe demo-scan demo_out

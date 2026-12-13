@@ -1,0 +1,36 @@
+# Build artifacts
+build/
+out/
+demo_out/
+firmware/esp32-csi-rogue/build/
+firmware/esp32-csi-rogue/sdkconfig
+firmware/esp32-csi-rogue/sdkconfig.old
+firmware/esp32-csi-rogue/dependencies.lock
+
+# Compiled objects & binaries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+*.exe
+*.pdb
+*.ilk
+*.exp
+
+# CMake & editors
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+.vs/
+.vscode/
+*.user
+*.suo
+
+# OS & temp files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
